@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        background-color: hsl(0, 0%, 96%);
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+        min-height: 100vh;
+    }
+    .mainContent{
+        display: flex;
+        /* justify-content: center; */
+        align-items: center;
+        flex-direction: column;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        width: 500px;
+        height: 100vh;
+        
+    }
+
+    /* Button Styling */
+    .pressBtn {
+        padding: 14px 30px;
+        color: white;
+        background: linear-gradient(135deg, #00c853, #009624);
+        border: none;
+        border-radius: 0.6rem;
+        margin: 1.5rem 0;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    .heading > h2{
+        /* margin-top: 30px; */
+        padding-top: 1.5rem;
+    }
+
+    .pressBtn:hover {
+        background: linear-gradient(135deg, #00e676, #00c853);
+        transform: translateY(-2px);
+        cursor: pointer;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .pressBtn:active {
+        transform: translateY(0);
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+    .output{
+        font-size: 1rem;
+        font-weight: bold;
+        margin: 1rem;
+    }
+    .words{
+        width: 300px;
+        height: 50px;
+        background-color: grey;
+    }    
+    /* .weather-icon{
+        margin-top: 10px;
+    } */
+    </style>
+</head>
+<body>
+    <div class="mainContent">
+        <header class="heading">
+            <h2>Weather App With Speech Recognition</h2>
+        </header>  
+        
+            <button class="pressBtn">🎙️ Press to talk</button>
+            <p id="output">Speak something...</p>
+            <div class="words"></div>
+
+        <div id="weather-container">
+            <img src="" alt="Weather Icon" id="weather-icon"/>
+            <div id="main-temperature"></div>
+            <div id="feels-like"></div>
+            <div id="humidity"></div>
+            <div id="wind"></div>
+            <div id="wind-gust"></div>
+            <div id="weather-main"></div>
+            <div id="location"></div>
+        </div>
+    </div>
+    </div>
+    <script src="weatherSpeech.js"></script>
+</body>
+</html>

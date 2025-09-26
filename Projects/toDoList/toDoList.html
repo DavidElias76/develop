@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin-top: 10px;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .mainContent {
+            display: flex;
+            /* justify-content: center; */
+            align-items: center;
+            flex-direction: column;
+            max-width: 600px;
+            height: 150vh;
+            box-shadow: 3px 3px  2px rgba(255, 255, 255, 0.774);
+            background-color: whitesmoke;
+            box-shadow: 0px 0px  10px grey;
+            margin: 20px auto;
+        }
+        .header{
+            font-size: 2rem;
+            font-weight: bold;
+            color: black;
+            /* margin-top: -20px; */
+        }
+        #add-task{
+            font-size: 1rem;
+            padding: 15px 30px;
+            background-color: rgba(0, 255, 13, 0.685);
+            border: none;
+            border-radius: 5px;
+            margin: 10px;
+        }
+        #add-task:hover{
+            background-color: rgb(0, 255, 13);
+            box-shadow: 0px 0px 6px grey;
+        }
+        #deleteTask{
+            font-size: 1rem;
+            padding: 15px 30px;
+            background-color: hsla(355, 100%, 50%, 0.822);
+            border: none;
+            border-radius: 5px;
+        }
+        #deleteTask:hover{
+           background-color: hsl(355, 100%, 50%);
+            box-shadow: 0px 0px 6px grey; 
+        }
+        #task{
+            width: 100px;
+            height: 100px;
+            color: white;
+            background-color: rgb(155, 151, 151);
+        }
+        /* .tasks{
+            width: 500px;
+            background-color: rgb(224, 204, 204);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: 0px 0px 15px whitesmoke;
+        } */
+        .hide{
+            display: none;
+
+        }
+        .show {
+            display: block;
+        }
+        .enterTask{
+            width: 450px;
+            height: 370px;
+            z-index: 1;
+            border: none;
+            border-radius: 5px;
+             /* Glass effect */
+            background: rgba(255, 255, 255, 0.301); /* semi-transparent */
+            backdrop-filter: blur(10px);
+            /* Make it appear above other elements */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-70%, -50%);
+            z-index: 9999;
+        }
+
+        .enterTask::backdrop {
+            background: rgba(0, 0, 0, 0.3); /* Slight dark overlay */
+            backdrop-filter: blur(10px); /* Apply blur effect */
+        }
+
+        .enterValues{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* height: 100vh; */
+            /* z-index: -1;   */
+        }
+        .text{
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: black;
+        }
+        .inputTask{
+            margin-bottom: 3rem;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid black;
+            width: 300px;
+            /* height: 50px; */            
+        }
+        /* .inputTask[type= "text"]:hover{
+            border: 3px solid green;
+        } */
+        .inputTask[type="text"]{
+            color: black;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .addTask{
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(0, 255, 13, 0.685);
+            color: black;
+            padding: 15px 20px;            
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        .addTask:hover{
+            background-color: rgb(0, 255, 13);
+            box-shadow: 0px 0px 6px grey;
+        }
+        .inputTask[type="datetime-local"]{
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        /* task element  */
+        .task{
+            max-width: 400px;
+            /* height: 80px; */
+            border: 1px solid black;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            background-color: rgb(126, 125, 124);
+            color: black;
+        }
+        .taskAdded{
+            margin-top: 20px;
+            width: 300px;
+            height: 70px;
+            background-color: rgb(209, 201, 201);
+            border: 1px solid black;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px rgb(179, 179, 179);
+            color: black;
+            /* padding: 10px; */
+        }
+        .pText{
+           font-size: 1rem;
+           font-weight: bold;
+           text-align: center;
+        }
+        .close{
+            font-size: 1rem;
+            padding: 15px 30px;
+            background-color: hsla(355, 100%, 50%, 0.822);
+            border: none;
+            border-radius: 5px;
+        }
+        .close{
+            font-size: 1rem;
+            padding: 15px 10px;
+            background-color: hsla(355, 100%, 50%, 0.822);
+            border: none;
+            border-radius: 5px;
+            margin-left: 20px;
+        }
+        .close:hover{
+            background-color: hsl(355, 100%, 50%);
+            box-shadow: 0px 0px 6px grey; 
+        }
+        .buttons{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: row;
+        }
+        label{
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="mainContent ">
+        <div class ="main">
+            <h1 class="header">To Do List App</h1>
+        </div>
+        <div class ="openDialogBtn">
+            <button id="add-task">Add Task</button>
+            <button id="deleteTask">Delete Task</button>
+        </div>
+        <div class ="tasks"></div>
+    </div>
+
+    <!-- dialog box to add the task -->
+     <dialog class="enterTask">
+        <div class="enterValues">
+            <h2 class="text">Add Task</h2>
+
+            <label for="taskValue">Task: </label><input type="text" class="inputTask" id="taskValue">
+            <label for="timeComlt">Time of Completion: </label><input type="datetime-local" class="inputTask" id="timeComplt">
+           
+            <div class="buttons">
+                <button class="addTask">Add Task</button>
+                <button  class="close">Close Dialog</button>
+            </div>
+        </div>
+    </dialog>
+    <script src="toDoList.js"></script>
+</body>
+</html>
