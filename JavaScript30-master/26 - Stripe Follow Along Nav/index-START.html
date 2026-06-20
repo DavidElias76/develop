@@ -8,13 +8,18 @@
 <body>
   <h2>Cool</h2>
   <nav class="top">
+
+    <!-- the folllow along element, the arrow/notch is going to be span element  -->
+
     <div class="dropdownBackground">
       <span class="arrow"></span>
     </div>
 
     <ul class="cool">
+<!-- hover element -->
       <li>
         <a href="#">About Me</a>
+        <!-- dropdown menu -->
         <div class="dropdown dropdown1">
           <div class="bio">
             <img src="https://logo.clearbit.com/wesbos.com">
@@ -22,8 +27,10 @@
           </div>
         </div>
       </li>
+<!-- hover element -->
       <li>
         <a href="#">Courses</a>
+        <!-- dropddown menu -->
         <ul class="dropdown courses">
           <li>
             <span class="code">RFB</span>
@@ -63,8 +70,10 @@
           </li>
         </ul>
       </li>
+<!-- hover element -->
       <li>
         <a href="#">Other Links</a>
+        <!-- dropdonwn menu-->
         <ul class="dropdown dropdown3">
           <li><a class="button" href="http://twitter.com/wesbos">Twitter</a></li>
           <li><a class="button" href="http://facebook.com/wesbos.developer">Facebook</a></li>
@@ -131,7 +140,7 @@
   }
 
   .dropdown {
-    opacity: 0;
+    opacity: 0; /*to hide the dropdown*/
     position: absolute;
     overflow: hidden;
     padding: 20px;
@@ -140,13 +149,15 @@
     transition: all 0.5s;
     transform: translateY(100px);
     will-change: opacity;
-    display: none;
+    display: none; /*to hide tthe dropdown*/
   }
 
+  /* used in javascript code */
   .trigger-enter .dropdown {
     display: block;
   }
 
+  /* used in the javascript code */
   .trigger-enter-active .dropdown {
     opacity: 1;
   }
@@ -165,7 +176,7 @@
     opacity:0;
   }
 
-  .dropdownBackground.open {
+  .dropdownBackground.open{
     opacity: 1;
   }
 
@@ -220,8 +231,8 @@
   .button[href*=courses] { background: #ffc600; }
 </style>
 
-<script>
-</script>
+<!-- <script src="/Projects/stripeFollowAlong.js"></script> -->
+<script src="/Projects/stripeFollowAlongPractice.js"></script>
 
 </body>
 </html>

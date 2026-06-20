@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login Form</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    }
+
+    #login-form {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        width: 400px;
+        height: 400px;
+        text-align: center;
+        /* animation: fadeIn 0.6s ease-in-out; add some animation when the form is loaded */
+    }
+
+    #login-form h2 {
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    .form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    label {
+        text-align: left;
+        font-size: 0.9rem;
+        color: #555;
+        margin-bottom: 0.3rem;
+    }
+
+    input[type='text'] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        transition: border-color 0.3s;
+        margin-bottom: 10px;
+    }
+
+    .input[type='text']:focus {
+        border-color: #4a90e2;
+        outline: none;
+        box-shadow: 0 0 4px rgba(74, 144, 226, 0.3);
+    }
+    /* .text:focus > ::placeholder{
+        padding-bottom: -20px;
+    } */
+
+    #buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1rem;
+    }
+
+    .buttons {
+        flex: 1;
+        padding: 10px;
+        margin: 0 5px;
+        border: none;
+        border-radius: 6px;
+        background: #4a90e2;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.1s;
+    }
+
+    .buttons:hover {
+        background: #357ABD;
+    }
+
+    .buttons:active {
+        transform: scale(0.97);
+    }
+
+    p {
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    p a {
+        color: #4a90e2;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    p a:hover {
+        text-decoration: underline;
+    }
+
+    /* @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        } */
+        #login-form {
+            animation: fadeIn 0.6s ease-in-out forwards; 
+        }
+</style>
+
+
+    </style>
+</head>
+<body>
+    <section id="login-form">
+            <h2>Welcome to Finance Tracker</h2>
+            <h2>Login In</h2>
+
+            <!-- the form -->
+        <form action="" class="form">
+           
+                <div class=" form-group">
+                    <!-- <label for="username">Username: </label> -->
+                    <input type="text" name="username" id="username" class="username" placeholder="username"><br>
+                </div>
+
+                <div class=" form-group">
+                    <!-- <label for="Password">Password:</label> -->
+                    <input type="text" name="Password" id="Password" class="password" placeholder="Password"><br>
+                </div>
+
+            <!-- buttons -->
+            <div id="buttons">
+                <button id="submitButton" class="buttons">LogIn</button>
+                <button id="cancelButton" class="buttons">Reset</button>
+                
+            </div>
+            <p>Dont have an account <a href="">signUp</a></p>
+        </form>
+    </section>
+
+    <script src="login.js" type="module"></script>
+</body>
+</html>

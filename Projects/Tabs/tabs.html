@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tabs</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        /* Navigation Bar */
+        #nav {
+            list-style: none;
+            margin: 0;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background-color: #808080; /* grey */
+        }
+
+        #nav li {
+            margin: 0;
+        }
+
+        #nav li a {
+            display: block;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            color: black;
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* Add hover underline animation */
+        #nav li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        #nav li a:hover::after {
+            width: 100%;
+        }
+        .active{
+            background-color: hsl(120, 47%, 46%);
+        }
+
+        /* Cards */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            padding: 2rem;
+        }
+
+        .card {
+            background-color: whitesmoke;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 20px;
+            display: none;
+        }
+        .show{
+            display: block;
+        }
+        .hide{
+            display: none;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+  <ul id="nav">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#sections">Sections</a></li>
+    <li><a href="#main">Main</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#system">System</a></li>
+  </ul>
+</nav>
+
+<section id="card-container">
+  <article class="card" id="home">
+    <h2>Home Section</h2>
+    <p>Welcome to the home section of the site.</p>
+    <p>Learn about our content sections and development updates.</p>
+  </article>
+
+  <article class="card" id="sections">
+    <h2>Content Section</h2>
+    <p>Explore various sections and their related topics.</p>
+    <p>Stay updated on new features.</p>
+  </article>
+
+  <article class="card" id="main">
+    <h2>Development Section</h2>
+    <p>Read about ongoing and completed development projects.</p>
+    <p>Discover upcoming system improvements.</p>
+  </article>
+
+  <article class="card" id="about">
+    <h2>About Section</h2>
+    <p>Get to know more about our team and mission.</p>
+  </article>
+
+  <article class="card" id="system">
+    <h2>System Section</h2>
+    <p>Understand how our system operates and supports the platform.</p>
+  </article>
+</section>
+<script src="tabs.js"></script>
+</body>
+</html>

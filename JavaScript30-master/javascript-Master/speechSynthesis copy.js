@@ -21,6 +21,7 @@
     voices = this.getVoices(); // get the voices from the speechSynthesis and put them in an array
     console.log(voices); // log the 4 voices in the browser engine
 
+    // check if the voices have the english version
     const voiceOptions = voices
                   .filter(voice => voice.lang.includes('en'))
                   .map(voice =>
@@ -54,10 +55,9 @@
   voicesDropdown.addEventListener('change', setVoice); // add an event listener to the voice dropdown menu
   options.forEach(option => option.addEventListener('change', setOption))
   speakButton.addEventListener("click", toggle);
-
+  stopButton.addEventListener("click", toggle.bind(null, false));
+  
   // different ways to 
-  // stopButton.addEventListener("click", toggle.bind(null, false));
-
   // stopButton.addEventListener("click", () => {
   //   toggle(false)
   // });

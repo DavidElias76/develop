@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reddit Client</title>
+    <link rel="stylesheet" href="redditClient.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1>
+                    <span class="logo">🔴</span>Reddit Client</h1>
+                <form class="add-subreddit-form" id="addSubredditForm">
+                    <input 
+                        type="text" 
+                        class="subreddit-input" 
+                        id="subredditInput" 
+                        placeholder="Enter subreddit name (e.g., javascript)"
+                        required>
+                    <button type="submit" class="add-btn">Add Lane</button>
+                </form>
+            </div>
+        </header>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage"></div>
+
+        <!-- Lanes Container -->
+        <div class="lanes-container" id="lanesContainer">
+            <!-- Empty State -->
+            <div class="empty-state">
+                <div class="empty-state-icon">📋</div>
+                <h2>No Subreddits Yet</h2>
+                <p>Add a subreddit above to get started!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- <script src="redditClient.js"></script> -->
+    <!-- <script src="redditClient2.js"></script> -->
+     <script src="rediditClien3.js"></script>
+</body>
+</html>

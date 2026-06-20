@@ -1,0 +1,464 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Screen Management */
+.screen {
+    display: none; /*the current property not being displayed*/
+    animation: fadeIn 0.3s ease-in;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.show{display: block;} /*show the container */
+.hide{display: none;} /*hide the container */
+
+
+
+
+/* Start Screen */
+#startScreen {
+    text-align: center;
+    background: white;
+    padding: 60px 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.quiz-info h1 {
+    color: #333;
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #666;
+    font-size: 1.2em;
+    margin-bottom: 40px;
+}
+
+.info-details {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: #666;
+    font-weight: 500;
+}
+
+.info-value {
+    color: #667eea;
+    font-weight: 700;
+}
+
+/* Buttons */
+.btn {
+    padding: 15px 50px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+}
+
+.btn-secondary {
+    background: #667eea;
+    color: white;
+    margin-top: 20px;
+    padding: 10px; /*added some padding of 20px*/
+}
+
+.btn-secondary:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+}
+
+/* Quiz Screen */
+#quizScreen {
+    /* added a max width and width property to make it look bigger and the same size as the container  */
+    max-width: 800px;
+    width: 100;
+    /* height: 100vh; */
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.quiz-header {
+    margin-bottom: 30px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.question-counter {
+    font-size: 1.1em;
+    color: #666;
+}
+
+.score {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #667eea;
+}
+
+/* Timer */
+.timer-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.timer-bar {
+    width: 100%; /*will be reduced by javascaript code in the updateTimeDisplay function */
+    flex: 1;
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+/* the timer bar */
+.timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+    transition: width 1s linear;
+    border-radius: 10px;
+}
+
+.timer-fill.warning {
+    background: linear-gradient(90deg, #ff9800 0%, #ff5722 100%);
+}
+
+.timer-text {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #667eea;
+    min-width: 50px;
+}
+
+/* Card */
+.card {
+    /* height: 100%; */
+    text-align: center;
+    background: #f8f9fa;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); /*remove the bo shadow once the elements have been added*/
+}
+
+.question-text {
+    color: #333;
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Answers buttons */
+.answers-container {
+    display: grid;
+    gap: 5px;
+    grid-template-rows: auto auto auto;
+}
+
+.answer-btn {
+    padding: 20px;
+    font-size: 1.1em;
+    text-align: left;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #333;
+    font-weight: 500;
+}
+
+.answer-btn:hover:not(:disabled) {
+    border-color: #667eea;
+    background: #f0f4ff;
+    transform: translateX(5px);
+}
+
+.answer-btn:disabled {
+    cursor: not-allowed;
+}
+
+.answer-btn.correct {
+    background: #4caf50;
+    color: white;
+    border-color: #4caf50;
+}
+
+.answer-btn.incorrect {
+    background: #f44336;
+    color: white;
+    border-color: #f44336;
+}
+
+/* Feedback */
+.feedback-container {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #e0e0e0;
+    text-align: center;
+}
+
+/*hidden property removed */
+.feedback-container {
+    display: block;
+}
+
+.feedback-text {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.feedback-text.correct {
+    color: #4caf50;
+}
+
+.feedback-text.incorrect {
+    color: #f44336;
+}
+
+/* Results Screen */
+#resultsScreen {
+    background: white;
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.results-container h1 {
+    color: #333;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+
+.final-score {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+.score-label {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.score-value {
+    font-size: 3em;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.score-percentage {
+    font-size: 1.5em;
+    opacity: 0.9;
+}
+
+/* Results Summary */
+.results-summary {
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+.results-summary h2 {
+    color: #333;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.results-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.result-item {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-left: 5px solid #e0e0e0;
+}
+
+.result-item.correct {
+    border-left-color: #4caf50;
+}
+
+.result-item.incorrect {
+    border-left-color: #f44336;
+}
+
+.result-item.timeout {
+    border-left-color: #ff9800;
+}
+
+.result-question {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.result-answer {
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.result-status {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.result-status.correct {
+    color: #4caf50;
+}
+
+.result-status.incorrect {
+    color: #f44336;
+}
+
+.result-status.timeout {
+    color: #ff9800;
+}
+
+/* Scrollbar Styling */
+.results-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.results-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.results-list::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+.results-list::-webkit-scrollbar-thumb:hover {
+    background: #5568d3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    #startScreen {
+        padding: 40px 25px;
+    }
+
+    .quiz-info h1 {
+        font-size: 2em;
+    }
+
+    #quizScreen {
+        padding: 20px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .question-text {
+        font-size: 1.2em;
+    }
+
+    .answer-btn {
+        padding: 15px;
+        font-size: 1em;
+    }
+
+    #resultsScreen {
+        padding: 30px 20px;
+    }
+
+    .results-container h1 {
+        font-size: 2em;
+    }
+
+    .score-value {
+        font-size: 2.5em;
+    }
+}

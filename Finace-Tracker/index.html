@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Finance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- <style></style> -->
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Finance Tracker</h1>
+    <button id="dark-mode-toggle" aria-label="Toggle theme" type="button">🌙</button>
+  </header>
+
+  <!-- start by adding the hidden boolean values -->
+  <main>
+    <!-- Sidebar Navigation -->  
+    <aside>
+      <nav aria-label="Main navigation">
+        <button id="menu-toggle">
+          <img src="./assets/icons8-menu.svg" alt="Menu" class="img">
+        </button>
+        <span>Menu</span>
+        <ul class="nav">
+          <li><a href="#main-content">Overview</a></li>
+          <li><a href="#transaction-form" class="add-transaction">Add Transaction</a></li>
+          <li><a href="#transactions">View Transactions</a></li>
+          <li><a href="#account-summary">Account Summary</a></li>
+          <li><a href="#insights">Budget Insights</a></li>
+          <li><a href="#reports">Reports</a></li>
+          <li><a href="#reminders">Upcoming Bills & Reminders</a></li>
+          <li><a href="#savings-goal">Savings Goal</a></li>
+          <li><a href="#data-tools">Data Tools</a></li>
+          <li><a href="#settings">Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+    
+      <!-- Welcome -->
+      <section aria-labelledby="welcome-title" class="title">
+        <h2 id="welcome-title">Welcome, <span id="user-display"></span></h2>
+      </section>
+      
+      <!-- Account Balances -->
+      <section id="account-summary" aria-labelledby="account-summary-title">
+        <h3>Account Summary</h3>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span class="summary-label">Total Balance</span>
+            <span id="total-balance" class="summary-value" data-currency="$">$0.00</span>
+          </div>
+          <div class="summary-card summary-card--income">
+            <span class="summary-label">Total Income</span>
+            <span id="total-income" class="summary-value" data-currency="$">$0.00</span>
+          </div>
+          <div class="summary-card summary-card--expense">
+            <span class="summary-label">Total Expenses</span>
+            <span id="total-expenses" class="summary-value" data-currency="$">$0.00</span>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Add Transaction -->
+      <section id="transaction-form" aria-labelledby="add-transaction-title">
+        <h3 id="add-transaction-title">Add Transaction</h3>
+
+        <form id="add-form">
+          <label for="desc">Description</label>
+          <input type="text" id="desc" name="desc" placeholder="Description" required>
+          
+          <label for="amount">Amount</label>
+          <input type="number" id="amount" name="amount" placeholder="Amount" required>
+          
+          <label for="type">Type</label>
+          <select id="type" name="type">
+            <option value="">Select category</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">Select category</option>
+              <optgroup label="Income">
+                <option value="salary">Salary</option>
+                <option value="freelance">Freelance</option>
+                <option value="investment">Investment</option>
+              </optgroup>
+              <optgroup label="Expenses">
+                <option value="food">Food & Dining</option>
+                <option value="transport">Transportation</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="utilities">Utilities</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="shopping">Shopping</option>
+                <option value="other">Other</option>
+              </optgroup>
+          </select>
+          
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required>
+          
+          <button type="button" id="addTransaction">Add</button>
+          <!-- <button type="button" id="cancel">Clear</button> -->
+        </form>
+      </section>
+      
+      <!-- Transactions List -->
+      <section id="transactions" aria-labelledby="transactions-title">
+        <h3 id="transactions-title">Transactions</h3>
+        
+        <!-- Filters -->
+        <div class="filters hidden">
+          <label for="filter-category">Category:</label>
+          <select id="filter-category">
+            <option value="all">All</option>
+            <option value="salary">Salary</option>
+            <option value="food">Food</option>
+            <option value="transport">Transport</option>
+            <option value="entertainment">Entertainment</option>
+          </select>
+          
+          <label for="filter-date">Date:</label>
+          <input type="month" id="filter-date">
+          
+          <input type="search" id="search-transactions" placeholder="Search by type...">
+        </div>
+        
+        <ul id="transaction-list"></ul> <!--display the list of transactions inside the -->
+      </section>
+      
+      <!-- Budget Insights -->
+
+      <section id="insights" aria-labelledby="insights-title">
+        <h3 id="insights-title">Budget Insights</h3>
+
+        <div class="chart-container">
+          <canvas id="income-expense-chart"></canvas>
+        </div>
+        <!-- Insights Display -->
+        <div id="trend-insights"></div>
+        <!-- <p id="insight-msg">No data yet.</p> -->
+      </section>
+
+      <!-- Reports -->
+      <section id="reports" aria-labelledby="reports-title">
+        <h3 id="reports-title">Reports</h3>
+        <p>Spending Summary by Category</p>
+        <div id="reports-chart"></div>
+      </section>
+            
+      <!-- Savings Goal -->
+      <section id="savings-goal" aria-labelledby="savings-goal-title">
+        <h3 id="savings-goal-title">Savings Goal</h3>
+        <progress id="savings-progress" value="0" max="1000"></progress>
+        <p><span id="savings-current">0</span> / <span id="savings-target">1000</span></p>
+      </section>
+      
+      <!-- Reminders -->
+      <section id="reminders" aria-labelledby="reminders-title">
+        <h3 id="reminders-title">Upcoming Bills & Reminders</h3>
+        <ul id="reminders-list">
+          <li>No reminders yet.</li>
+        </ul>
+      </section>
+      
+      <!-- Export / Import -->
+      <section id="data-tools" aria-labelledby="data-tools-title">
+        <h3 id="data-tools-title">Data Tools</h3>
+        <button id="export-csv">Export CSV</button>
+        <button id="export-pdf">Export PDF</button>
+        <button id="import-data">Import Data</button>
+      </section>
+      
+      <!-- Settings -->
+      <section id="settings" aria-labelledby="settings-title">
+        <h3 id="settings-title">Settings</h3>
+        <p>
+          Currency: 
+          <select id="currency">
+            <option value="usd">$ USD</option>
+            <option value="eur">€ EUR</option>
+            <option value="kes">KES</option>
+          </select>
+        </p>
+        <p>Notification Preferences</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <!-- <script src="app2.js" type="module"></script> -->
+  <script src="app3.js" type="module"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script> <!--add a chart library-->
+  <!-- <script type="module" src="Budget-Insights.js"></script> -->
+
+  <!-- React
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+Recharts 
+<script src="https://unpkg.com/recharts@2.5.0/dist/Recharts.js"></script>
+
+ Babel for JSX 
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script> -->
+
+
+</body>
+</html>

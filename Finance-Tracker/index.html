@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal Finance Tracker - Manage your income, expenses, and savings goals">
+  <title>Personal Finance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   Skip to main content for accessibility 
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+   <!-- Header  -->
+  <header class="site-header">
+    <h1 class="site-title">Finance Tracker</h1>
+    <button id="dark-mode-toggle" class="theme-toggle" aria-label="Toggle dark mode" type="button">
+      <span class="theme-icon" aria-hidden="true">🌙</span>
+    </button>
+  </header>
+
+  <main class="app-layout">
+     <!-- Sidebar Navigation    -->
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="Main navigation">
+        <div class="nav-header">
+          <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+            <img src="./assets/icons8-menu.svg" alt="" class="menu-icon">
+          </button>
+          <span class="nav-label">Menu</span>
+        </div>
+        
+        <ul class="nav-list" role="list">
+          <li><a href="#main-content" class="nav-link active" aria-current="page">Overview</a></li>
+          <li><a href="#transaction-form" class="nav-link">Add Transaction</a></li>
+          <li><a href="#transactions" class="nav-link">View Transactions</a></li>
+          <li><a href="#account-summary" class="nav-link">Account Summary</a></li>
+          <li><a href="#insights" class="nav-link">Budget Insights</a></li>
+          <li><a href="#reports" class="nav-link">Reports</a></li>
+          <li><a href="#reminders" class="nav-link">Upcoming Bills</a></li>
+          <li><a href="#savings-goal" class="nav-link">Savings Goal</a></li>
+          <li><a href="#data-tools" class="nav-link">Data Tools</a></li>
+          <li><a href="#settings" class="nav-link">Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+     <!-- Main Content  -->
+    <div class="main-content" id="main-content">
+    
+       <!-- Welcome Section  -->
+      <section class="welcome-section" aria-labelledby="welcome-title">
+        <h2 id="welcome-title" class="section-title">
+          Welcome, <span id="user-display" class="user-name">User</span>
+        </h2>
+      </section>
+      
+       <!-- Account Summary  -->
+      <section id="account-summary" class="account-summary" aria-labelledby="account-summary-title">
+        <h3 id="account-summary-title" class="section-title">Account Summary</h3>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span class="summary-label">Total Balance</span>
+            <span id="total-balance" class="summary-value" data-currency="$">$0.00</span>
+          </div>
+          <div class="summary-card summary-card--income">
+            <span class="summary-label">Total Income</span>
+            <span id="total-income" class="summary-value" data-currency="$">$0.00</span>
+          </div>
+          <div class="summary-card summary-card--expense">
+            <span class="summary-label">Total Expenses</span>
+            <span id="total-expenses" class="summary-value" data-currency="$">$0.00</span>
+          </div>
+        </div>
+      </section>
+      
+       <!-- Add Transaction Form  -->
+      <section id="transaction-form" class="transaction-form-section" aria-labelledby="add-transaction-title">
+        <h3 id="add-transaction-title" class="section-title">Add Transaction</h3>
+
+        <form id="add-form" class="transaction-form" novalidate>
+          <div class="form-group">
+            <label for="desc" class="form-label">Description</label>
+            <input 
+              type="text" 
+              id="desc" 
+              name="desc" 
+              class="form-input" 
+              placeholder="e.g., Grocery shopping" 
+              required 
+              aria-required="true"
+            >
+          </div>
+          
+          <div class="form-group">
+            <label for="amount" class="form-label">Amount</label>
+            <input 
+              type="number" 
+              id="amount" 
+              name="amount" 
+              class="form-input" 
+              placeholder="0.00" 
+              step="0.01" 
+              min="0" 
+              required 
+              aria-required="true"
+            >
+          </div>
+          
+          <div class="form-group">
+            <label for="type" class="form-label">Type</label>
+            <select id="type" name="type" class="form-select" required aria-required="true">
+              <option value="">Select type</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="category" class="form-label">Category</label>
+            <select id="category" name="category" class="form-select" required aria-required="true">
+              <option value="">Select category</option>
+              <optgroup label="Income">
+                <option value="salary">Salary</option>
+                <option value="freelance">Freelance</option>
+                <option value="investment">Investment</option>
+              </optgroup>
+              <optgroup label="Expenses">
+                <option value="food">Food & Dining</option>
+                <option value="transport">Transportation</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="utilities">Utilities</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="shopping">Shopping</option>
+                <option value="other">Other</option>
+              </optgroup>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="date" class="form-label">Date</label>
+            <input 
+              type="date" 
+              id="date" 
+              name="date" 
+              class="form-input" 
+              required 
+              aria-required="true"
+            >
+          </div>
+          
+          <div class="form-actions">
+            <button type="button" id="addTransaction" class="btn btn-primary">Add Transaction</button>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+          </div>
+        </form>
+      </section>
+      
+       <!-- Transactions List  -->
+      <section id="transactions" class="transactions-section" aria-labelledby="transactions-title">
+        <div class="section-header">
+          <h3 id="transactions-title" class="section-title">Transactions</h3>
+          <button type="button" id="toggle-filters" class="btn btn-text" aria-expanded="false" aria-controls="transaction-filters">
+            Show Filters
+          </button>
+        </div>
+        
+         <!-- Filters  -->
+        <div id="transaction-filters" class="filters" hidden>
+          <div class="filter-group">
+            <label for="filter-category" class="filter-label">Category</label>
+            <select id="filter-category" class="filter-select">
+              <option value="all">All Categories</option>
+              <option value="salary">Salary</option>
+              <option value="freelance">Freelance</option>
+              <option value="food">Food & Dining</option>
+              <option value="transport">Transportation</option>
+              <option value="entertainment">Entertainment</option>
+              <option value="utilities">Utilities</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label for="filter-date" class="filter-label">Month</label>
+            <input type="month" id="filter-date" class="filter-input">
+          </div>
+          
+          <div class="filter-group">
+            <label for="search-transactions" class="filter-label">Search</label>
+            <input 
+              type="search" 
+              id="search-transactions" 
+              class="filter-input" 
+              placeholder="Search transactions..."
+              aria-label="Search transactions by description"
+            >
+          </div>
+        </div>
+        
+        <ul id="transaction-list" class="transaction-list" role="list">
+          <li class="empty-state">
+            <p>No transactions yet. Add your first transaction to get started!</p>
+          </li>
+        </ul>
+      </section>
+      
+       Reports 
+      <section id="reports" class="reports-section" aria-labelledby="reports-title">
+        <h3 id="reports-title" class="section-title">Reports</h3>
+        <p class="section-description">Spending Summary by Category</p>
+        <div id="reports-chart" class="chart-container" role="img" aria-label="Spending summary chart">
+          <p class="empty-state">No data available. Add transactions to see your spending report.</p>
+        </div>
+      </section>
+      
+       Budget Insights 
+      <section id="insights" class="insights-section" aria-labelledby="insights-title">
+        <h3 id="insights-title" class="section-title">Budget Insights</h3>
+
+        <div class="chart-wrapper">
+          <canvas id="income-expense-chart" role="img" aria-label="Income vs Expenses chart"></canvas>
+        </div>
+
+        <div id="trend-insights" class="insights-content">
+          <p class="empty-state">Add transactions to see your budget insights and spending trends.</p>
+        </div>
+      </section>
+      
+       Savings Goal 
+      <section id="savings-goal" class="savings-section" aria-labelledby="savings-goal-title">
+        <h3 id="savings-goal-title" class="section-title">Savings Goal</h3>
+        <div class="savings-progress">
+          <progress 
+            id="savings-progress" 
+            class="progress-bar" 
+            value="0" 
+            max="1000"
+            aria-labelledby="savings-goal-title"
+            aria-valuenow="0"
+            aria-valuemin="0"
+            aria-valuemax="1000"
+          ></progress>
+          <p class="progress-text">
+            <span id="savings-current" class="progress-current">$0</span> 
+            <span aria-hidden="true">/</span>
+            <span class="sr-only">of</span>
+            <span id="savings-target" class="progress-target">$1,000</span>
+          </p>
+        </div>
+      </section>
+      
+       <!-- Reminders  -->
+      <section id="reminders" class="reminders-section" aria-labelledby="reminders-title">
+        <h3 id="reminders-title" class="section-title">Upcoming Bills & Reminders</h3>
+        <ul id="reminders-list" class="reminders-list" role="list">
+          <li class="empty-state">No upcoming bills or reminders.</li>
+        </ul>
+      </section>
+      
+       <!-- Data Tools  -->
+      <section id="data-tools" class="data-tools-section" aria-labelledby="data-tools-title">
+        <h3 id="data-tools-title" class="section-title">Data Tools</h3>
+        <div class="tools-grid">
+          <button type="button" id="export-csv" class="btn btn-outline">
+            <span aria-hidden="true">📊</span> Export CSV
+          </button>
+          <button type="button" id="export-pdf" class="btn btn-outline">
+            <span aria-hidden="true">📄</span> Export PDF
+          </button>
+          <button type="button" id="import-data" class="btn btn-outline">
+            <span aria-hidden="true">📥</span> Import Data
+          </button>
+        </div>
+      </section>
+      
+       <!-- Settings  -->
+      <section id="settings" class="settings-section" aria-labelledby="settings-title">
+        <h3 id="settings-title" class="section-title">Settings</h3>
+        
+        <div class="settings-group">
+          <label for="currency" class="settings-label">Currency</label>
+          <select id="currency" class="settings-select">
+            <option value="usd">$ USD - US Dollar</option>
+            <option value="eur">€ EUR - Euro</option>
+            <option value="gbp">£ GBP - British Pound</option>
+            <option value="kes">KES - Kenyan Shilling</option>
+          </select>
+        </div>
+        
+        <div class="settings-group">
+          <h4 class="settings-subtitle">Notification Preferences</h4>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="notify-bills" class="checkbox-input">
+              <span>Bill reminders</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="notify-budget" class="checkbox-input">
+              <span>Budget alerts</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="notify-goals" class="checkbox-input">
+              <span>Savings goal updates</span>
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js" type="module"></script>
+  <!-- <script src="app3.js" type="module"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <script type="module" src="Budget-Insights.js"></script> -->
+</body>
+</html>
+

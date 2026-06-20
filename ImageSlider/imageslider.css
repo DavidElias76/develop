@@ -1,0 +1,129 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* the entire section */
+
+.section{
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    background: #0b081f;
+    overflow: hidden;
+}
+
+/* section div image */
+.section .main-image{
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: url('./pexels-nilsr-34313115.jpg');
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    transition: width 0.7s ease-in-out; /*apply transiton to the image section element*/
+}
+
+/* used in javascript toggle methods */
+.section.active .main-image{
+    width: 70%; /*add the section of the image to 70%*/
+}
+
+/* the toggle icon */
+.toggle{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    transition: 1s ease-in-out;
+}
+
+.toggle .icon{
+    font-size: 4rem;
+    color: white;
+
+}
+/* make the toggle class rotate 100deg */
+.section.active .toggle{
+    transform: rotate(180deg);
+    top: 20px;
+    right: 430px;
+}
+
+.section .thumb-box{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+}
+.section .navigation{
+    width: 100%;
+}
+
+.section .navigation li{
+    list-style-type: none; 
+}
+
+/* the list image with images  */
+.section .navigation li img{
+    position: absolute;
+    top: 0px;
+    right: -250px;
+    background-size: cover;
+    width: 15%;
+    height: 20%;
+    border-radius: 4px;
+    transition: right 1s ease-in-out;
+}
+
+/* select each image in the list  */
+.section.active .navigation li img{
+    right: 80px;
+}
+.section 
+/* fix the image not showing */
+.section .navigation li:nth-child(1) img{
+    margin-top: 20px;
+}
+.section .navigation li:nth-child(2) img{
+    margin-top: 170px;
+}
+.section .navigation li:nth-child(3) img{
+    margin-top: 320px;
+}
+.section .navigation li:nth-child(4) img{
+    margin-top: 480px;
+}
+/* .section .navigation li:nth-child(5) img{
+    margin-top: 405px;
+}
+.section .navigation li:nth-child(6) img{
+    margin-top: 455px;
+} */
+
+
+.section .thumb-box .navigation li:nth-child(1).active img,
+.section .thumb-box .navigation li:nth-child(1).active img,
+.section .thumb-box .navigation li:nth-child(3).active img,
+.section .thumb-box .navigation li:nth-child(4).active img{
+    transition: right 1s ease-in-out, margin-top 1s ease-in-out, width 1s ease-in-out, z-index 1s ease-in-out;
+    right: 0;
+    margin-top: 0;
+    width: 100%;
+    z-index: 3;
+}
+
+.section .navigation li.active img{
+    pointer-events: none;
+    user-select: none;
+}
+
+
+

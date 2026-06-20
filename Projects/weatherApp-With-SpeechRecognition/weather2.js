@@ -25,6 +25,23 @@ getButtonWeather.addEventListener("click", () => {
 });
 
 // Show weather
+
+// Fetch weather data
+async function getWeather(city) {
+    try {
+    const response = await fetch(
+      `https://weather-proxy.freecodecamp.rocks/api/city/${city}`
+    );
+    const weatherData = await response.json(); // await here!
+    console.log(weatherData);
+    showWeather(weatherData);
+  } catch (error) {
+    alert("Something went wrong, please try again later");
+    console.error(error);
+  }
+}
+
+// Show weather
 function showWeather(city) {
   const {
     weather: [{ icon, main: weatherCondition }],
@@ -41,19 +58,4 @@ function showWeather(city) {
     windGust.textContent = `${gust ?? "Not available"} m/s`;
     mainWeather.textContent = weatherCondition;
     locationElement.textContent = cityArea;
-}
-
-// Fetch weather data
-async function getWeather(city) {
-    try {
-    const response = await fetch(
-      `https://weather-proxy.freecodecamp.rocks/api/city/${city}`
-    );
-    const weatherData = await response.json(); // await here!
-    console.log(weatherData);
-    showWeather(weatherData);
-  } catch (error) {
-    alert("Something went wrong, please try again later");
-    console.error(error);
-  }
 }

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sunrise Hotel — Comfort & Luxury</title>
+  <meta name="description" content="Sunrise Hotel — comfortable rooms, great location, easy booking." />
+  <!-- Link your stylesheet -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- SITE HEADER / NAV -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      
+      <a class="logo" href="#" aria-label="Sunrise Hotel homepage">
+        <img src="assets/logo.png" alt="Sunrise Hotel logo" width="140" height="40" />
+      </a>
+
+      <!-- Primary navigation -->
+      <nav class="main-nav" role="navigation" aria-label="Primary">
+        <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
+          <span class="sr-only">Open menu</span> 
+          ☰
+        </button>
+        <ul id="nav-list" class="nav-list">
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#testimonials">Guests</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="btn-primary" href="#booking">Book Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / INTRO -->
+  <section id="hero" class="hero" aria-labelledby="hero-heading">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1 id="hero-heading">Welcome to Sunrise Hotel</h1>
+        <p>Comfortable rooms, outstanding service, and a central location — book your stay today.</p>
+        <p>
+          <a class="btn-primary" href="#booking">Check Availability</a>
+          <a class="btn-secondary" href="#rooms">Explore Rooms</a>
+        </p>
+      </div>
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero.jpg" alt="Hotel exterior and sunrise" width="800" height="500" />
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK FEATURES (3 columns) -->
+  <section class="features container" aria-label="Quick features">
+    <ul class="feature-grid">
+      <li>
+        <h3>Free Wi-Fi</h3>
+        <p>Fast, hotel-wide internet for work or play.</p>
+      </li>
+      <li>
+        <h3>Complimentary Breakfast</h3>
+        <p>Start your day with a curated continental breakfast.</p>
+      </li>
+      <li>
+        <h3>24/7 Reception</h3>
+        <p>We're here for you any time of day or night.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ROOMS -->
+  <section id="rooms" class="rooms container" aria-labelledby="rooms-heading">
+    <h2 id="rooms-heading">Our Rooms</h2>
+    <p class="section-intro">Choose from cozy standard rooms to spacious suites.</p>
+
+    <div class="room-list">
+      <!-- Room item template -->
+      <article class="room-card" aria-labelledby="room1-title">
+        <img src="assets/room-standard.jpg" alt="Standard room with king bed" />
+        <div class="room-content">
+          <h3 id="room1-title">Standard Room</h3>
+          <p class="price">From $89 / night</p>
+          <p>Comfortable room with king bed, desk, and ensuite bathroom.</p>
+          <p><a href="#booking" class="btn-outline">Book Standard</a></p>
+        </div>
+      </article>
+
+      <article class="room-card" aria-labelledby="room2-title">
+        <img src="assets/room-deluxe.jpg" alt="Deluxe room" />
+        <div class="room-content">
+          <h3 id="room2-title">Deluxe Room</h3>
+          <p class="price">From $129 / night</p>
+          <p>Extra space, city view, premium amenities.</p>
+          <p><a href="#booking" class="btn-outline">Book Deluxe</a></p>
+        </div>
+      </article>
+
+      <article class="room-card" aria-labelledby="room3-title">
+        <img src="assets/room-suite.jpg" alt="Hotel suite living area" />
+        <div class="room-content">
+          <h3 id="room3-title">Executive Suite</h3>
+          <p class="price">From $209 / night</p>
+          <p>Separate living area, kitchenette, and luxury bathroom.</p>
+          <p><a href="#booking" class="btn-outline">Book Suite</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section id="amenities" class="amenities container" aria-labelledby="amenities-heading">
+    <h2 id="amenities-heading">Amenities</h2>
+    <ul class="amenities-grid">
+      <li><strong>Pool</strong><span>Outdoor pool open year-round</span></li>
+      <li><strong>Gym</strong><span>24/7 fitness center</span></li>
+      <li><strong>Spa</strong><span>Massage and wellness treatments</span></li>
+      <li><strong>Restaurant</strong><span>Local and international dishes</span></li>
+    </ul>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="gallery container" aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading">Gallery</h2>
+    <div class="gallery-grid">
+      <figure><img src="assets/gallery1.jpg" alt="Lobby area" /></figure>
+      <figure><img src="assets/gallery2.jpg" alt="Rooftop terrace" /></figure>
+      <figure><img src="assets/gallery3.jpg" alt="Deluxe room interior" /></figure>
+      <figure><img src="assets/gallery4.jpg" alt="Restaurant dining" /></figure>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testimonials container" aria-labelledby="testimonials-heading">
+    <h2 id="testimonials-heading">What Guests Say</h2>
+    <blockquote class="testimonial">
+      <p>"Lovely stay — friendly staff, clean rooms, and great location."</p>
+      <footer>— Anna M.</footer>
+    </blockquote>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section id="booking" class="booking container" aria-labelledby="booking-heading">
+    <h2 id="booking-heading">Check Availability & Book</h2>
+    <form id="booking-form" class="booking-form" action="#" method="post" novalidate>
+      <div class="form-row">
+        <label for="checkin">Check-in</label>
+        <input id="checkin" name="checkin" type="date" required />
+      </div>
+
+      <div class="form-row">
+        <label for="checkout">Check-out</label>
+        <input id="checkout" name="checkout" type="date" required />
+      </div>
+
+      <div class="form-row">
+        <label for="guests">Guests</label>
+        <select id="guests" name="guests" required>
+          <option value="">Select</option>
+          <option value="1">1 guest</option>
+          <option value="2">2 guests</option>
+          <option value="3">3 guests</option>
+          <option value="4">4 guests</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="room-type">Room Type</label>
+        <select id="room-type" name="room-type" required>
+          <option value="">Select</option>
+          <option value="standard">Standard</option>
+          <option value="deluxe">Deluxe</option>
+          <option value="suite">Executive Suite</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Check Availability</button>
+      </div>
+
+      <p id="booking-feedback" class="form-feedback" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact container" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact & Location</h2>
+    <address>
+      <p><strong>Sunrise Hotel</strong><br />123 Ocean Drive<br />Nairobi, Kenya</p>
+      <p>Phone: <a href="tel:+254700000000">+254 700 000 000</a></p>
+      <p>Email: <a href="mailto:info@sunrisehotel.example">info@sunrisehotel.example</a></p>
+    </address>
+    <!-- Embedded map placeholder (replace with real embed when ready) -->
+    <div class="map-placeholder" aria-hidden="true">[Map goes here]</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>&copy; <span id="current-year"></span> Sunrise Hotel. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Minimal JS: navigation toggle + lightweight booking form validation -->
+  <script src="app.js"></script>
+</body>
+</html>

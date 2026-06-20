@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Quiz App</title>
+    <link rel="stylesheet" href="quizApp.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="startScreen">
+            <div class="quiz-info" id="quiz-info-container">
+                <h1>Random Quiz Challenge</h1>
+                <p class="description">Test your knowledge!</p>
+
+                <div class="info-details">
+                    <div class="info-item">
+                        <span class="info-label">Questions:</span>
+                        <span class="info-value" id="totalQuestions">10</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Time per question:</span>
+                        <span class="info-value">40 seconds</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Scoring:</span>
+                        <span class="info-value">+1 for correct, -1 for timeout</span>
+                    </div>
+                </div>
+                <button id="startBtn" class="btn btn-primary">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen - remove or add a classlist of active to be displayed-->
+        <div id="quizScreen"> 
+            <div class="quiz-header">
+                <div class="progress-info">
+                    <span class="question-counter">Question <span id="currentQuestion">0</span> of <span id="totalQuestionsDisplay"></span></span>
+                    <span class="score">Score: <span id="score">0</span></span>
+                </div>
+                <div class="timer-container">
+                    <div class="timer-bar">
+                        <div id="timerBar" class="timer-fill"></div>
+                    </div>
+                    <span class="timer-text"><span id="timeLeft">40</span>s</span>
+                </div>
+            </div>
+            
+            <!-- will be created in the javascript code when the question array of object is looped together with the progress bar -->
+            <div class="card"></div>
+
+        </div>
+
+        <!-- Results Screen - remove or add a classlist of active in order to be dislayeed -->
+        <div id="resultsScreen">
+            <div class="results-container">
+                <h1>Quiz Complete!</h1>
+                <div class="final-score">
+                    <p class="score-label">Your Final Score</p>
+                    <p class="score-value"><span id="finalScore">0</span> / <span id="maxScore">5</span></p>
+                    <p class="score-percentage" id="scorePercentage">0%</p>
+                </div>
+
+                <div class="results-summary">
+                    <h2>Results Summary</h2>
+                    <div id="resultsList" class="results-list">
+                        <!-- Results will be generated here -->
+                    </div>
+                </div>
+
+                <button id="restartBtn" class="btn btn-primary">Restart Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="quizApp.js"></script>
+</body>
+</html>
